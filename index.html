@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ace Your Interview — AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============================================================
+         PAGE 1 — HERO LANDING
+    ============================================================ -->
+    <section id="page-hero" class="page active">
+      <header class="site-header">
+        <div class="logo">
+          <span class="logo-icon">🎯</span>
+          <span>Ace Your <em>Interview</em></span>
+        </div>
+        <div class="header-pill">✨ AI-Powered Coach</div>
+      </header>
+
+      <div class="hero-body">
+        <div class="hero-badge">🎙️ Powered by Web Speech API </div>
+        <h1 class="hero-title">
+          Ace Your<br/>
+          <span class="hero-highlight">Next Interview</span>
+        </h1>
+        <p class="hero-desc">
+          A warm AI voice asks you real interview questions. You speak your answers. 
+          Get instant analysis of your confidence, vocabulary, fluency and selection chances.
+        </p>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat">
+            <div class="hstat-num">14+</div>
+            <div class="hstat-lbl">Domains</div>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hero-stat">
+            <div class="hstat-num">400+</div>
+            <div class="hstat-lbl">Questions</div>
+          </div>
+          <div class="hstat-divider"></div>
+          <div class="hero-stat">
+            <div class="hstat-num">8</div>
+            <div class="hstat-lbl">Metrics</div>
+          </div>
+        </div>
+
+        <button class="btn-hero" onclick="goToDomains()">
+          Start Practicing
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <div class="hero-features">
+          <div class="hf-item"><span>🔊</span> Siri-like AI Voice</div>
+          <div class="hf-item"><span>📊</span> Visual Statistics</div>
+          <div class="hf-item"><span>📄</span> Resume Upload</div>
+          <div class="hf-item"><span>⚡</span> Instant Feedback</div>
+        </div>
+      </div>
+
+      <!-- decorative wave -->
+      <div class="hero-wave">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#f8f9ff"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2 — DOMAIN SELECTION
+    ============================================================ -->
+    <section id="page-domains" class="page">
+      <header class="site-header sticky">
+        <div class="logo">
+          <span class="logo-icon">🎯</span>
+          <span>Ace Your <em>Interview</em></span>
+        </div>
+        <button class="btn-outline-sm" onclick="goToHero()">← Back</button>
+      </header>
+
+      <div class="domains-body">
+        <div class="domains-top">
+          <h2 class="domains-title">Choose Your Domain</h2>
+          <p class="domains-sub">Select the area you want to be interviewed in. Each session gives you 8 randomised questions.</p>
+        </div>
+
+        <div class="domain-grid" id="domain-grid">
+          <!-- injected by app.js -->
+        </div>
+
+        <!-- Resume upload zone -->
+        <div class="resume-section-label">— or practice with your own resume —</div>
+        <div class="resume-zone" id="resume-zone">
+          <input type="file" id="resume-input" accept=".pdf,.txt,.doc,.docx" />
+          <div class="rz-icon">📄</div>
+          <div class="rz-title">Resume-Based Interview</div>
+          <div class="rz-desc">Upload your resume — the AI generates personalised questions based on your experience</div>
+          <div class="rz-types">.pdf · .txt · .doc · .docx</div>
+          <div id="resume-fname" class="rz-file" style="display:none">
+            <span>📎</span><span id="resume-fname-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3 — INTERVIEW ROOM
+    ============================================================ -->
+    <section id="page-interview" class="page">
+      <header class="site-header sticky room-header-bar">
+        <div class="room-id">
+          <span id="room-icon">🎯</span>
+          <div>
+            <div class="room-name" id="room-title">Interview</div>
+            <div class="room-meta-sub" id="room-sub">Loading…</div>
+          </div>
+        </div>
+        <button class="btn-outline-sm" id="btn-back">← Exit</button>
+      </header>
+
+      <!-- progress -->
+      <div class="progress-strip">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+
+      <div class="interview-body">
+
+        <!-- AI Persona -->
+        <div class="ai-persona">
+          <div class="ai-avatar-ring">
+            <div class="ai-avatar" id="ai-avatar">
+              <span class="ai-face-emoji">👩‍💼</span>
+              <div class="ai-pulse-ring r1"></div>
+              <div class="ai-pulse-ring r2"></div>
+              <div class="ai-pulse-ring r3"></div>
+            </div>
+          </div>
+          <!-- sound wave bars -->
+          <div class="soundwave" id="soundwave">
+            <span class="sw-bar"></span><span class="sw-bar"></span>
+            <span class="sw-bar"></span><span class="sw-bar"></span>
+            <span class="sw-bar"></span><span class="sw-bar"></span>
+            <span class="sw-bar"></span><span class="sw-bar"></span>
+            <span class="sw-bar"></span>
+          </div>
+          <div class="ai-status-label" id="ai-label">Initialising…</div>
+        </div>
+
+        <!-- Question -->
+        <div class="q-card">
+          <div class="q-num-row">
+            <span class="q-num-badge" id="q-num">Q 1 / 8</span>
+            <div class="q-progress-dots" id="q-dots"></div>
+          </div>
+          <div class="q-text" id="q-text">Loading your question…</div>
+        </div>
+
+        <!-- Mic -->
+        <div class="mic-section">
+          <button class="mic-btn" id="mic-btn" title="Record your answer">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-ripple"></span>
+          </button>
+          <div class="mic-label" id="mic-hint">Tap to record your answer</div>
+        </div>
+
+        <!-- Live transcript -->
+        <div class="transcript-box" id="transcript-box">
+          <span class="t-ph">Your answer will appear here as you speak…</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="action-row">
+          <button class="btn-submit" id="btn-submit" disabled>✅ Submit Answer</button>
+          <button class="btn-skip"   id="btn-skip">⏭ Skip</button>
+          <button class="btn-next"   id="btn-next" style="display:none">Next →</button>
+        </div>
+
+        <!-- Results pane -->
+        <div id="results-pane"></div>
+
+        <!-- hidden final buttons (re-wired dynamically) -->
+        <button id="btn-retry"      style="display:none"></button>
+        <button id="btn-home-final" style="display:none"></button>
+      </div>
+    </section>
+
+  </div><!-- /.app -->
+
+  <div class="toast" id="toast"></div>
+
+  <script src="domains.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
